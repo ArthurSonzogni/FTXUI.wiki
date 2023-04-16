@@ -89,10 +89,4 @@ screenRedraw.join();
 ```
 
 # Closing the screen programmatically
-When we go into `ftxui::Screen::Loop()`, it automatically registers a function to handle a call from `SIGINT`. So when we press `CTRL+C` the `ftxui::Screen::Loop()` will exit and continue on to the rest of the code before closing. We can take advantage of `SIGINT` being handled by calling `raise(SIGINT)` to programmatically close and cleanup.
-
-Example of this in action
-
-```c++
-
-```
+When inside: `ftxui::ScreenInteractive::Loop()`, the loop can be ended by calling: `ftxui::ScreenInteractive::Exit()`
